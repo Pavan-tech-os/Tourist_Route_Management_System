@@ -1,0 +1,165 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 5
+#define SIZE 10
+
+// ---------- Graph ----------
+char places[MAX][20] = {
+    "Hyderabad",
+    "Goa",
+    "Delhi",
+    "Kerala",
+    "Chennai"
+};
+
+int graph[MAX][MAX] = {
+    {0,1,1,0,0},
+    {1,0,0,1,0},
+    {1,0,0,1,1},
+    {0,1,1,0,1},
+    {0,0,1,1,0}
+};
+
+// ---------- Hash Table ----------
+char hashTable[SIZE][20];
+
+// ---------- Hash Function ----------
+int hashFunction(char key[])
+{
+    int sum = 0;
+
+    for(int i=0; key[i]!='\0'; i++)
+        sum += key[i];
+
+    return sum % SIZE;
+}
+
+// ---------- Insert Destination ----------
+void insertDestination(char place[])
+{
+    int index = hashFunction(place);
+    strcpy(hashTable[index], place);
+}
+
+// ---------- Search Destination ----------
+void searchDestination()
+{
+    char place[20];
+
+    printf("\nEnter Destination : ");
+    scanf("%s", place);
+
+    int index = hashFunction(place);
+
+    if(strcmp(hashTable[index], place)==0)
+        printf("\nDestination Found.\n");
+    else
+        printf("\nDestination Not Found.\n");
+}
+
+// ---------- View Destinations ----------
+void viewDestinations()
+{
+    printf("\nAvailable Destinations\n");
+    printf("----------------------\n");
+
+    for(int i=0;i<MAX;i++)
+        printf("%d. %s\n",i+1,places[i]);
+}
+
+// ---------- Plan Route ----------
+void planRoute()
+{
+    int source,destination;
+
+    viewDestinations();
+
+    printf("\nEnter Source Number : ");
+    scanf("%d",&source);
+
+    printf("Enter Destination Number : ");
+    scanf("%d",&destination);
+
+    source--;
+    destination--;
+
+    if(graph[source][destination]==1)
+    {
+        printf("\nRoute Available\n");
+        printf("From : %s\n",places[source]);
+        printf("To   : %s\n",places[destination]);
+        printf("Estimated Distance : 250 KM\n");
+        printf("Estimated Time     : 5 Hours\n");
+    }
+    else
+    {
+        printf("\nNo Direct Route Available.\n");
+    }
+}
+
+// ---------- Save Booking ----------
+void saveTrip()
+{
+    char name[30];
+
+    printf("\nEnter Traveller Name : ");
+    scanf("%s",name);
+
+    printf("\nTrip Saved Successfully.\n");
+    printf("Happy Journey %s!\n",name);
+}
+
+// ---------- Main ----------
+int main()
+{
+    int choice;
+
+    // Insert places into hash table
+    for(int i=0;i<MAX;i++)
+        insertDestination(places[i]);
+
+    while(1)
+    {
+        printf("\n====================================\n");
+        printf(" TOURISM AND ROUTE MANAGEMENT SYSTEM\n");
+        printf("====================================\n");
+
+        printf("1. View Destinations\n");
+        printf("2. Search Destination\n");
+        printf("3. Plan Route\n");
+        printf("4. Save Trip\n");
+        printf("5. Exit\n");
+
+        printf("\nEnter Choice : ");
+        scanf("%d",&choice);
+
+        switch(choice)
+        {
+            case 1:
+                viewDestinations();
+                break;
+
+            case 2:
+                searchDestination();
+                break;
+
+            case 3:
+                planRoute();
+                break;
+
+            case 4:
+                saveTrip();
+                break;
+
+            case 5:
+                printf("\nThank You!\n");
+                return 0;
+
+            default:
+                printf("\nInvalid Choice.\n");
+        }
+    }
+
+    return 0;
+}
